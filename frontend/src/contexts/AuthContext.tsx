@@ -1,12 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { ReactNode } from 'react';
 import axios from 'axios';
-
-// API base URL
-const API_BASE_URL = 'http://localhost:8000';
+import { API_CONFIG } from '../config/api';
 
 // Configure axios
-axios.defaults.baseURL = API_BASE_URL;
+axios.defaults.baseURL = API_CONFIG.BASE_URL;
 axios.defaults.withCredentials = true;
 
 interface User {
@@ -54,7 +52,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       const token = localStorage.getItem('token');
       if (token) {
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-        const response = await axios.get('/api/me');
+        const response = await axios.get(API_CONFIG.ENDPOINTS.ME);
         setUser(response.data.user);
       }
     } catch (error) {
@@ -73,7 +71,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const login = async (email: string, password: string) => {
     try {
-      const response = await axios.post('/api/login', {
+      const response = await axios.post(API_CONFIG.ENDPOINTS.LOGIN, {
         email,
         password,
       });
@@ -89,7 +87,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const register = async (name: string, email: string, password: string, passwordConfirmation: string) => {
     try {
-      const response = await axios.post('/api/register', {
+      const response = await axios.post(API_CONFIG.ENDPOINTS.REGISTER, {
         name,
         email,
         password,
@@ -106,7 +104,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const logout = async () => {
     try {
-      await axios.post('/api/logout');
+      await axios.post(API_CONFIG.ENDPOINTS.LOGOUT);
     } catch (error) {
       // Even if the API call fails, we should clear local auth state
       console.error('Logout API call failed:', error);
@@ -119,7 +117,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const setPassword = async (password: string, passwordConfirmation: string) => {
     try {
-      const response = await axios.post('/api/set-password', {
+      const response = await axios.post(API_CONFIG.ENDPOINTS.SET_PASSWORD, {
         password,
         password_confirmation: passwordConfirmation,
       });

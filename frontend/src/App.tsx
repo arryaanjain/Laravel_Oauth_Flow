@@ -5,6 +5,7 @@ import Login from './components/Login';
 import Register from './components/Register';
 import Dashboard from './components/Dashboard';
 import AuthCallback from './components/AuthCallback';
+import './config/environment'; // Initialize environment validation
 import './App.css';
 
 // Protected Route component

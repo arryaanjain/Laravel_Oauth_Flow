@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { API_CONFIG } from '../config/api';
 
 const Register: React.FC = () => {
   const [name, setName] = useState('');
@@ -32,7 +33,7 @@ const Register: React.FC = () => {
   };
 
   const handleGoogleLogin = () => {
-    window.location.href = 'http://localhost:8000/auth/google';
+    window.location.href = API_CONFIG.getOAuthUrl('google');
   };
 
   return (

@@ -1,0 +1,30 @@
+{
+  "name": "laravel-react-auth-tests",
+  "version": "1.0.0",
+  "description": "Test scripts for Laravel + React authentication system",
+  "main": "refresh-token-test.js",
+  "scripts": {
+    "test": "node refresh-token-test.js",
+    "test:auth": "node auth-flow-test.js",
+    "test:oauth": "node oauth-flow-test.js",
+    "test:all": "npm run test && npm run test:auth && npm run test:oauth"
+  },
+  "keywords": [
+    "laravel",
+    "react",
+    "authentication",
+    "oauth",
+    "refresh-tokens",
+    "testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "chalk": "^4.1.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

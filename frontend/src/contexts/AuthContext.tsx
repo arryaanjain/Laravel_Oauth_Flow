@@ -45,8 +45,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Store tokens securely
+  // Store tokens securely and clean up any legacy data
   const storeTokens = (accessToken: string, refreshToken: string, userData: User) => {
+    // Clean up any legacy auth keys first
+    cleanupLegacyAuthData();
+    
     localStorage.setItem('access_token', accessToken);
     localStorage.setItem('refresh_token', refreshToken);
     localStorage.setItem('user', JSON.stringify(userData));
@@ -56,7 +59,18 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     axios.defaults.headers.common['Authorization'] = `Bearer ${accessToken}`;
   };
 
-  // Clear tokens
+  // Clean up legacy and deprecated auth data
+  const cleanupLegacyAuthData = () => {
+    // Remove deprecated auth keys
+    const deprecatedKeys = ['token', 'loggedIn', 'session_id', 'auth_token'];
+    deprecatedKeys.forEach(key => localStorage.removeItem(key));
+    
+    // Note: Business data should be moved to proper contexts, not just removed
+    // Examples: companyEmail, companyGST, vendorEmail, vendorGST, userType
+    console.warn('🧹 AuthContext: Cleaned up deprecated auth keys. Business data should be managed in separate contexts.');
+  };
+
+  // Clear tokens and only auth-related data
   const clearTokens = () => {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');

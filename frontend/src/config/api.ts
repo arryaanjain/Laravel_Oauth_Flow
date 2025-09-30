@@ -4,11 +4,13 @@ export const API_CONFIG = {
   
   // API endpoints
   ENDPOINTS: {
-    LOGIN: '/api/login',
-    REGISTER: '/api/register',
-    LOGOUT: '/api/logout',
-    ME: '/api/me',
-    SET_PASSWORD: '/api/set-password',
+    LOGIN: '/api/auth/login',
+    REGISTER: '/api/auth/register',
+    LOGOUT: '/api/auth/logout',
+    LOGOUT_ALL: '/api/auth/logout-all',
+    REFRESH: '/api/auth/refresh',
+    ME: '/api/auth/me',
+    SET_PASSWORD: '/api/auth/set-password',
     GOOGLE_AUTH: '/auth/google',
     GOOGLE_CALLBACK: '/auth/google/callback',
   },

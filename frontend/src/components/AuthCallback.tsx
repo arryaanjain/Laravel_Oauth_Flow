@@ -9,7 +9,8 @@ const AuthCallback: React.FC = () => {
   useEffect(() => {
     const handleCallback = () => {
       const urlParams = new URLSearchParams(window.location.search);
-      const token = urlParams.get('token');
+      const tokens = urlParams.get('tokens');
+      const token = urlParams.get('token'); // Fallback for old format
       const error = urlParams.get('error');
 
       if (error) {
@@ -18,8 +19,26 @@ const AuthCallback: React.FC = () => {
         return;
       }
 
-      if (token) {
-        // Set the token and redirect to dashboard
+      if (tokens) {
+        try {
+          // New format: decode the tokens object
+          const tokenData = JSON.parse(atob(tokens));
+          const { access_token, refresh_token, user } = tokenData;
+          
+          // Store tokens manually since setToken doesn't handle refresh tokens
+          localStorage.setItem('access_token', access_token);
+          localStorage.setItem('refresh_token', refresh_token);
+          localStorage.setItem('user', JSON.stringify(user));
+          
+          // Trigger auth context update
+          setToken(access_token);
+          navigate('/dashboard');
+        } catch (error) {
+          console.error('Failed to parse tokens:', error);
+          navigate('/login?error=invalid_tokens');
+        }
+      } else if (token) {
+        // Old format: single token (fallback)
         setToken(token);
         navigate('/dashboard');
       } else {

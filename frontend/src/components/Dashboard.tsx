@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
 const Dashboard: React.FC = () => {
-  const { user, logout, setPassword } = useAuth();
+  const { user, logout, logoutAll, setPassword } = useAuth();
   const [showPasswordForm, setShowPasswordForm] = useState(false);
   const [password, setPasswordValue] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
@@ -14,6 +14,14 @@ const Dashboard: React.FC = () => {
       await logout();
     } catch (error) {
       console.error('Logout failed:', error);
+    }
+  };
+
+  const handleLogoutAll = async () => {
+    try {
+      await logoutAll();
+    } catch (error) {
+      console.error('Logout all failed:', error);
     }
   };
 
@@ -45,12 +53,20 @@ const Dashboard: React.FC = () => {
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-gray-700">Welcome, {user?.name}!</span>
-              <button
-                onClick={handleLogout}
-                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium"
-              >
-                Logout
-              </button>
+              <div className="flex space-x-2">
+                <button
+                  onClick={handleLogout}
+                  className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium"
+                >
+                  Logout
+                </button>
+                <button
+                  onClick={handleLogoutAll}
+                  className="bg-red-800 hover:bg-red-900 text-white px-4 py-2 rounded-md text-sm font-medium"
+                >
+                  Logout All Devices
+                </button>
+              </div>
             </div>
           </div>
         </div>

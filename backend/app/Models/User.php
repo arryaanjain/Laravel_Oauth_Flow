@@ -47,4 +47,19 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function refreshTokens()
+    {
+        return $this->hasMany(RefreshToken::class);
+    }
+
+    public function createRefreshToken(string $deviceName = null): RefreshToken
+    {
+        return RefreshToken::createForUser($this, $deviceName);
+    }
+
+    public function revokeAllRefreshTokens(): void
+    {
+        $this->refreshTokens()->delete();
+    }
 }

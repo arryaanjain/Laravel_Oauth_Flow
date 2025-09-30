@@ -40,11 +40,28 @@ class SocialAuthController extends Controller
                 ]);
             }
 
-            // Create token
-            $token = $user->createToken('auth_token')->plainTextToken;
+            // Create tokens using the same method as regular login
+            $accessToken = $user->createToken(
+                'access_token',
+                ['*'],
+                now()->addMinutes(config('sanctum.access_token_expiration', 15))
+            );
+            
+            $refreshToken = $user->createRefreshToken('Google OAuth');
+
+            // Encode tokens for frontend
+            $tokenData = [
+                'access_token' => $accessToken->plainTextToken,
+                'refresh_token' => $refreshToken->token,
+                'token_type' => 'Bearer',
+                'expires_in' => config('sanctum.access_token_expiration', 15) * 60,
+                'user' => $user,
+            ];
+            
+            $encodedTokens = base64_encode(json_encode($tokenData));
 
             // Redirect to frontend with token
-            return redirect(env('FRONTEND_URL', 'http://localhost:5173') . '/auth/callback?token=' . $token);
+            return redirect(env('FRONTEND_URL', 'http://localhost:5173') . '/auth/callback?tokens=' . $encodedTokens);
             
         } catch (\Exception $e) {
             return redirect(env('FRONTEND_URL', 'http://localhost:5173') . '/login?error=oauth_failed');

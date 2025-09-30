@@ -165,6 +165,36 @@ This project demonstrates a complete authentication system with both regular (em
 
 ## Testing the System
 
+### Automated Test Suite
+
+The project includes comprehensive automated tests in the `tests/` directory:
+
+```bash
+# Install test dependencies
+cd tests
+npm install
+
+# Run all tests
+npm run test:all
+
+# Run individual test suites
+npm run test          # Refresh token tests
+npm run test:auth     # Authentication flow tests
+npm run test:oauth    # OAuth flow tests
+```
+
+### Test Coverage
+- ✅ User registration and login
+- ✅ Refresh token rotation and security
+- ✅ OAuth integration
+- ✅ Session management
+- ✅ Error handling and security
+- ✅ Multi-device support
+
+See `tests/README.md` for detailed testing documentation.
+
+### Manual Testing
+
 1. **Regular Registration**:
    - Go to `http://localhost:5173/register`
    - Fill the form and submit
